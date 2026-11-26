@@ -21,17 +21,11 @@ function Contact() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    toast.success("message send succesfully");
-    setForm({
-      name: "",
-      email: "",
-      subject: "",
-      message: ""
-    })
+
     try {
       const res = await axios.post(`${import.meta.env.VITE_API_URL}/contact`, form)
       console.log("FULL SEND RESPONSE:", res.data);
-      toast.success(res.data.message)
+      toast.success("Message sent successfully!")
       setForm({
         name: "",
         email: "",
@@ -107,22 +101,30 @@ function Contact() {
           <input type="text" name="name"
             value={form.name}
             onChange={handleChange}
+            required
             placeholder='Full Name' className='border border-gray-400 p-2 rounded-sm ' />
 
-          <input type="text" name="email"
+          <input type="email" name="email"
             value={form.email}
             onChange={handleChange}
-            placeholder='Email ' className='border border-gray-400 p-2 rounded-sm' />
+            placeholder='Email ' className='border border-gray-400 p-2 rounded-sm'
+            required
+             />
 
 
           <input type="text" name="subject"
             value={form.subject}
             onChange={handleChange}
-            placeholder='Subject ' className='border border-gray-400 p-2 rounded-sm' />
+            placeholder='Subject ' className='border border-gray-400 p-2 rounded-sm'
+            required
+             />
+
           <textarea type="text" name="message"
             value={form.message}
             onChange={handleChange}
-            placeholder='Your Message' className='border border-gray-400 p-2 rounded-sm' />
+            placeholder='Your Message' className='border border-gray-400 p-2 rounded-sm' 
+            required
+            />
 
           <button type="submit" className='bg-blue-600 text-white  p-2 rounded-sm transition duration-300 hover:scale-105 hover:bg-blue-700'>Send Message</button>
         </form>
